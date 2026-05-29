@@ -29,7 +29,7 @@ export class CartPage {
     await expect.soft(cartRow).toBeVisible();
     await expect.soft(cartRow.getByTestId('inventory-item-desc')).toContainText(product.description);
     await expect.soft(cartRow.getByTestId('inventory-item-price')).toContainText(product.price);
-    await expect.soft(cartRow.locator('.cart_quantity')).toContainText('1');
+    await expect.soft(cartRow.getByTestId('item-quantity')).toContainText('1');
   }
 
 }

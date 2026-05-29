@@ -69,14 +69,14 @@ export class CheckoutPage {
     await expect(this.errorMessage).toContainText(expectedError);
   }
 
-  async  verifyOverviewProduct(product: ProductData) {
+  async verifyOverviewProduct(product: ProductData) {
     await expect(this.page).toHaveURL(this.stepTwoURL);
     const overviewRow = this.overviewItems.filter({ hasText: product.name });
     
     await expect.soft(overviewRow).toBeVisible();
     await expect.soft(overviewRow.getByTestId('inventory-item-desc')).toContainText(product.description);
     await expect.soft(overviewRow.getByTestId('inventory-item-price')).toContainText(product.price);
-    await expect.soft(overviewRow.locator('.cart_quantity')).toContainText('1');
+    await expect.soft(overviewRow.getByTestId('item-quantity')).toContainText('1');
   }
 
   async verifyPaymentAndShippingAndPrices(prices: CheckoutPrices) {
