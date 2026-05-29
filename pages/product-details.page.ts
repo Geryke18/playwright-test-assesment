@@ -27,8 +27,8 @@ export class ProductDetailPage {
     const isHeadless = test.info().config.projects[0].use.headless !== false;
     if (isHeadless) {
       await expect(this.image).toHaveScreenshot(`${product.name.toLowerCase().replace(/ /g, '-')}.png`, {
-        threshold: 0.2,
-        maxDiffPixelRatio: 0.05,
+        threshold: 0.1,
+        maxDiffPixelRatio: 0.0004,
       });
     }
   }
