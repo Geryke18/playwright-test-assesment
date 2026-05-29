@@ -4,7 +4,7 @@ import products from '../data/products.json';
 
 
 // Scenario 11 and 12 together
-test('Verify cart displays correct items and Continue Shopping button ', async ({ inventoryPage, headerPage, cartPage }) => {
+test('Verify cart displays correct items and Continue Shopping button', async ({ inventoryPage, headerPage, cartPage }) => {
   await inventoryPage.navigate();
   const targetProducts = products.slice(2, 4);  // 3rd and 4th product
 
