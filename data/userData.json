@@ -1,0 +1,22 @@
+{
+  "validUser": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "postalCode": "1234"
+  },
+  "missingFirstName": {
+    "firstName": "",
+    "lastName": "Doe",
+    "postalCode": "1234"
+  },
+  "missingLastName": {
+    "firstName": "John",
+    "lastName": "",
+    "postalCode": "1234"
+  },
+  "missingPostalCode": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "postalCode": ""
+  }
+}
