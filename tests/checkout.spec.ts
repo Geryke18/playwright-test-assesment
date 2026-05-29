@@ -18,7 +18,7 @@ test('Complete checkout – happy path', async ({ app }) => {
 
   await app.checkout.verifyOverviewProduct(products[0]);
   const expectedPrices = { itemTotal: '$29.99', tax: '$2.40', total: '$32.39' };
-  await app.checkout.verifyPaymentAndShippingAndPrices(expectedPrices);
+  await app.checkout.verifyPricesAndPaymentAndShipping(expectedPrices);
   
   await app.checkout.clickFinishButtonAndVerifyConfirmation();
 

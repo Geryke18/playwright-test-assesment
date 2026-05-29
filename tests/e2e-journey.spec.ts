@@ -39,7 +39,7 @@ test('Full purchase journey with cart modifications', async ({ app }) => {
   await expect(app.checkout.overviewItems).toHaveCount(newNumberOfItems);
 
   const expectedPrices = { itemTotal: '$45.98', tax: '$3.68', total: '$49.66' };
-  await app.checkout.verifyPaymentAndShippingAndPrices(expectedPrices);
+  await app.checkout.verifyPricesAndPaymentAndShipping(expectedPrices);
   await expect(app.header.shoppingCartBadge).toContainText(newNumberOfItems.toString());
   
   // Complete the purchase

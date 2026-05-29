@@ -79,10 +79,14 @@ export class CheckoutPage {
     await expect.soft(overviewRow.getByTestId('item-quantity')).toContainText('1');
   }
 
-  async verifyPaymentAndShippingAndPrices(prices: CheckoutPrices) {
+  async verifyPricesAndPaymentAndShipping(
+    prices: CheckoutPrices,
+    expectedPaymentInfo = 'SauceCard #31337',
+    expectedShippingInfo = 'Free Pony Express Delivery!'
+  ) {
     await expect(this.page).toHaveURL(this.stepTwoURL);
-    await expect(this.paymentInfo).toContainText('SauceCard #31337');
-    await expect(this.shippingInfo).toContainText('Free Pony Express Delivery!');
+    await expect(this.paymentInfo).toContainText(expectedPaymentInfo);
+    await expect(this.shippingInfo).toContainText(expectedShippingInfo);
     await expect(this.itemTotalPrice).toContainText('Item total: ' + prices.itemTotal);
     await expect(this.taxPrice).toContainText('Tax: ' + prices.tax);
     await expect(this.totalPrice).toContainText('Total: ' + prices.total);
