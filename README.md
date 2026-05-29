@@ -26,22 +26,22 @@ pnpm exec playwright install --with-deps
 ### Running Tests:
 Run all tests across all configured projects:
 ```bash
-pnpm exec playwright test
+pnpm test
 ```
 
 Run a specific test file:
 ```bash
-pnpm exec playwright test tests/e2e-journey.spec.ts
+pnpm test tests/e2e-journey.spec.ts
 ```
 
 Run tests in UI mode (Interactive):
 ```bash
-pnpm exec playwright test --ui
+pnpm run test:ui
 ```
 
 Generate and view the HTML Report:
 ```bash
-pnpm exec playwright show-report
+pnpm run report
 ```
 ### Test Reporting & Interpretation
 
