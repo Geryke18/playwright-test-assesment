@@ -1,5 +1,6 @@
 import { type Locator, type Page, expect } from '@playwright/test';
 import { type UserData } from '../types/userData.types';
+import { type ProductData } from '../types/product.types';
 
 export type CheckoutPrices = {
   itemTotal: string;
@@ -16,6 +17,10 @@ export class CheckoutPage {
   readonly continueButton: Locator;
   readonly cancelButton: Locator;
   readonly errorMessage: Locator;
+
+  readonly overviewItems: Locator;
+  readonly paymentInfo: Locator;
+  readonly shippingInfo: Locator;
   readonly itemTotalPrice: Locator;
   readonly taxPrice: Locator;
   readonly totalPrice: Locator;
@@ -37,10 +42,15 @@ export class CheckoutPage {
     this.continueButton = page.getByTestId('continue');
     this.cancelButton = page.getByTestId('cancel');
     this.errorMessage = page.getByTestId('error');
+
+    this.overviewItems = page.getByTestId('inventory-item');
+    this.paymentInfo = page.getByTestId('payment-info-value');
+    this.shippingInfo = page.getByTestId('shipping-info-value');
     this.itemTotalPrice = page.getByTestId('subtotal-label');
     this.taxPrice = page.getByTestId('tax-label');
     this.totalPrice = page.getByTestId('total-label');
     this.finishButton = page.getByTestId('finish');
+
     this.completeHeader = page.getByTestId('complete-header');
     this.backHomeButton = page.getByTestId('back-to-products');
   }
@@ -59,8 +69,20 @@ export class CheckoutPage {
     await expect(this.errorMessage).toContainText(expectedError);
   }
 
-  async verifyPricesAndURL(prices: CheckoutPrices) {
+  async  verifyOverviewProduct(product: ProductData) {
     await expect(this.page).toHaveURL(this.stepTwoURL);
+    const overviewRow = this.overviewItems.filter({ hasText: product.name });
+    
+    await expect.soft(overviewRow).toBeVisible();
+    await expect.soft(overviewRow.getByTestId('inventory-item-desc')).toContainText(product.description);
+    await expect.soft(overviewRow.getByTestId('inventory-item-price')).toContainText(product.price);
+    await expect.soft(overviewRow.locator('.cart_quantity')).toContainText('1');
+  }
+
+  async verifyPaymentAndShippingAndPrices(prices: CheckoutPrices) {
+    await expect(this.page).toHaveURL(this.stepTwoURL);
+    await expect(this.paymentInfo).toContainText('SauceCard #31337');
+    await expect(this.shippingInfo).toContainText('Free Pony Express Delivery!');
     await expect(this.itemTotalPrice).toContainText('Item total: ' + prices.itemTotal);
     await expect(this.taxPrice).toContainText('Tax: ' + prices.tax);
     await expect(this.totalPrice).toContainText('Total: ' + prices.total);

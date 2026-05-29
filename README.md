@@ -1,5 +1,5 @@
 # Playwright Test Assessment
-Building the fundation of a UI testing system using Playwright.
+Building the foundation of a UI testing system using Playwright.
 
 ## Requirements:
 nodeJS v20.x - https://nodejs.org/en/download/prebuilt-installer
@@ -48,12 +48,13 @@ pnpm exec playwright show-report
 Playwright is configured to automatically generate a comprehensive HTML report upon test completion. 
 
 * **Locating the Report:** After executing the tests, the framework saves the graphical report under the `playwright-report/` directory.
-* **Reviewing Failures & Flakiness:** * Every test failure captures an inline **Visual Trace**, a terminal-style **Error Log**, and an automatic **DOM Snapshot** at the exact moment of the crash.
+* **Reviewing Failures & Flakiness:**
+  * Every test failure captures an inline **Visual Trace**, a terminal-style **Error Log**, and an automatic **DOM Snapshot** at the exact moment of the crash.
   * For *Scenario 8* (Visual Regression), if a screenshot mismatch occurs, the HTML report provides a **3-way sliding visual diff viewer** (Expected vs. Actual vs. Diff), highlighting pixel deviations instantly.
 * **Artifacts Management:** To keep local execution clean and fast, video recordings and heavy system traces are configured to attach to the report **only on the first retry of a failed test** (`retry-with-trace`), ensuring zero clutter during normal healthy runs.
 
 ## Project Structure & Architecture
-```
+```text
 ├── data/                  # Raw JSON test data files
 ├── fixtures/              # Custom Playwright fixtures (Base test setup)
 ├── pages/                 # Page Object Models (POM) & App Object
@@ -86,7 +87,7 @@ During the development of this framework, several conscious architectural trade-
 
 * **Isolated Error Validation:** For invalid login scenarios, a `beforeEach` hook is used to handle repetitive navigation (`page.goto('/')`). Although I could have created a separate fixture for the `loginPage` that included the `goto`, that would have hidden the steps involved, and it’s better to explicitly show in the test where we are in the process; the current approach provides a clear, single fixture tied directly to login operations.
 * **Reusable Action Separation:** I deliberately omitted assertions from the core `login()` function. This decouples the action from the outcome, allowing the exact same method to be reused seamlessly for both happy path entries and negative, validation-triggered inputs.
-* **Simulating Real User Behavior (`click()` before `fill()`):** Technically, Playwright's `.fill()` implicitly triggers element focusing. However, I explicitly chaining a `.click()` prior to filling fields to replicate authentic human workflow. In real-world QA, automated tests often pass seamlessly because they manipulate the DOM directly, while actual users encounter critical blockers because an overlay or focus-trap prevents clicking the input field itself.
+* **Simulating Real User Behavior (`click()` before `fill()`):** Technically, Playwright's `.fill()` implicitly triggers element focusing. However, I explicitly chained a `.click()` prior to filling fields to replicate authentic human workflow. In real-world QA, automated tests often pass seamlessly because they manipulate the DOM directly, while actual users encounter critical blockers because an overlay or focus-trap prevents clicking the input field itself.
 * **Robust Error Indicator Locating:** Instead of relying on fragile, auto-generated paths like `locator('path').first()`, I localized the red error SVG badges by targeting them as sibling elements relative to their parent input field layout. This ensures long-term test resilience even if the internal graphics or rendering order changes.
 
 ---
