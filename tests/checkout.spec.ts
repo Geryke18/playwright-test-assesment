@@ -33,10 +33,10 @@ const validationTests = [
 ];
 
 for (const { data, error } of validationTests) {
-  test(`Checkout validation – missing required fields: ${error}`, async ({ checkoutPage, page }) => {
-    await checkoutPage.fillInformationAndContinue(data);
+  test(`Checkout validation – missing required fields: ${error}`, async ({ app }) => {
+    await app.checkout.fillInformationAndContinue(data);
     
-    await checkoutPage.verifyValidationError(error);
+    await app.checkout.verifyValidationError(error);
   });
 }
 

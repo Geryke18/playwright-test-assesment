@@ -1,7 +1,7 @@
 import { test as base } from '@playwright/test';
 import { LoginPage } from '../pages/login.page';
 import { InventoryPage } from '../pages/inventory.page';
-import { ProductDetailPage } from '../pages/product-details.page';
+import { ProductDetailPage } from '../pages/product-detail.page';
 import { HeaderPage } from '../pages/header.page';
 import { CartPage } from '../pages/cart.page';
 import { CheckoutPage } from '../pages/checkout.page';

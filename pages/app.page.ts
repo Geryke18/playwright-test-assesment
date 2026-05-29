@@ -4,6 +4,7 @@ import { InventoryPage } from './inventory.page';
 import { CartPage } from './cart.page';
 import { CheckoutPage } from './checkout.page';
 import { HeaderPage } from'../pages/header.page';
+import { ProductDetailPage } from '../pages/product-detail.page';
 
 export class SauceDemoApp {
   readonly page: Page;
@@ -17,6 +18,7 @@ export class SauceDemoApp {
   get cart() { return new CartPage(this.page); }
   get checkout() { return new CheckoutPage(this.page); }
   get header() { return new HeaderPage(this.page); }
+  get productDetail() { return new ProductDetailPage(this.page); }
 
   async goHomeAndVerifyEmptyCart() {
     await this.checkout.backHomeButton.click();
